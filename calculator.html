@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            display: grid;
+            place-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #e8eaf0;
+            box-shadow: 1 3 25px black;
+        }
+
+        .calculator {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+            width: 280px;
+        }
+
+        #display {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 24px;
+            text-align: right;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        button {
+            padding: 12px;
+
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            background: #eee;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        .operator {
+            background: #6366f1;
+            color: white;
+        }
+
+        .operator:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator" style="background-color: rgb(55, 163, 163);">
+        <input id="display" readonly>
+
+        <div class="buttons">
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="operator" onclick="setOp('+')">+</button>
+
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="operator" onclick="setOp('-')">−</button>
+
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="operator" onclick="setOp('*')">×</button>
+
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+            <button class="operator" onclick="calculate()">=</button>
+            <button class="operator" onclick="setOp('/')">÷</button>
+
+            <button class="operator" onclick="setOp('%')">%</button>
+            <button class="operator" onclick="setOp('^')">xʸ</button>
+            <button class="operator" onclick="unary('sqrt')">√</button>
+            <button class="operator" onclick="unary('square')">x²</button>
+
+            <button style="background-color: rgb(150, 29, 29) ;color:#e8eaf0" onclick="clearDisplay()">Clear</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        let current = '', previous = '', operation = '';
+
+        function append(value) {
+            if (value === '.' && current.includes('.')) return;
+            current += value;
+            display.value = current;
+        }
+
+        function clearDisplay() {
+            current = previous = operation = '';
+            display.value = '';
+        }
+
+        function setOp(op) {
+            if (current === '') return;
+            if (previous !== '' && operation) calculate();
+            operation = op;
+            previous = current;
+            current = '';
+        }
+
+        function calculate() {
+            if (previous === '' || current === '' || !operation) return;
+
+            let a = Number(previous), b = Number(current), result;
+
+            switch (operation) {
+                case '+': result = a + b; break;
+                case '-': result = a - b; break;
+                case '*': result = a * b; break;
+                case '/': result = b === 0 ? 'Error' : a / b; break;
+                case '%': result = a % b; break;
+                case '^': result = a ** b; break;
+            }
+
+            display.value = result;
+            current = result.toString();
+            previous = operation = '';
+        }
+
+        function unary(type) {
+            if (current === '') return;
+            let n = Number(current);
+            current = (type === 'sqrt' ? Math.sqrt(n) : n ** 2).toString();
+            display.value = current;
+        }
+    </script>
+
+</body>
+
+</html>
